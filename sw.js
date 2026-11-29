@@ -1,4 +1,4 @@
-const C='mezfit-v20';
+const C='mezfit-v21';
 const FILES=['./','index.html','i18n.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const NET_TIMEOUT=4000; // ms: oltre questo tempo si usa la copia in cache
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
