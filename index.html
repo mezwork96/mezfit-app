@@ -8499,6 +8499,16 @@ function bind(t){if(t==='oggi')bindToday();if(t==='profilo')bindProfile();if(t==
 init();
 initVoice();
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // avviso «nuova versione»: compare solo se esisteva già una versione installata e ne arriva una nuova
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;
+    const b=document.createElement('div');b.setAttribute('role','status');
+    b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:10px;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#e0241e;color:#fff;font:600 14px system-ui,-apple-system,sans-serif';
+    const t=document.createElement('span');t.textContent=(typeof tr==='function'?tr('Nuova versione disponibile'):'Nuova versione disponibile');
+    const u=document.createElement('button');u.textContent=(typeof tr==='function'?tr('Aggiorna'):'Aggiorna');u.style.cssText='border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui;background:#fff;color:#e0241e;min-height:36px';u.onclick=()=>location.reload();
+    b.append(t,u);document.body.appendChild(b);});
+  navigator.serviceWorker.register('sw.js').then(r=>{const chk=()=>{try{r.update();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,3600000);}).catch(()=>{});
+}</script>
 </body>
 </html>
